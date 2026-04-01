@@ -1,37 +1,40 @@
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f6f8;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #1a1a2e; /* Fond sombre style arcade */
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
     margin: 0;
+    color: white;
 }
 
 .game-container {
     text-align: center;
-    background: white;
-    padding: 25px 35px;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    background: #16213e;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    border: 2px solid #0f3460;
 }
 
-h1 {
+#score {
     margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: #4cc9f0;
 }
 
 #status {
     margin-bottom: 20px;
     font-size: 18px;
     font-weight: bold;
-    color: #333;
 }
 
 .board {
     display: grid;
     grid-template-columns: repeat(3, 100px);
     grid-template-rows: repeat(3, 100px);
-    gap: 6px;
+    gap: 10px;
     justify-content: center;
     margin-bottom: 20px;
 }
@@ -39,32 +42,47 @@ h1 {
 .cell {
     width: 100px;
     height: 100px;
-    background: #e9eef3;
+    background: #0f3460;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 40px;
+    font-size: 50px;
     font-weight: bold;
     cursor: pointer;
-    border-radius: 8px;
-    transition: background 0.2s ease;
-    user-select: none;
+    border-radius: 10px;
+    transition: all 0.2s ease;
 }
 
 .cell:hover {
-    background: #dbe3ea;
+    background: #1b1b2f;
+    box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
+}
+
+/* Couleurs spécifiques aux joueurs */
+.cell.x { color: #4cc9f0; text-shadow: 0 0 10px #4cc9f0; }
+.cell.o { color: #f72585; text-shadow: 0 0 10px #f72585; }
+
+/* Petite animation quand on joue */
+.cell:not(:empty) {
+    animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop {
+    0% { transform: scale(0.5); }
+    100% { transform: scale(1); }
 }
 
 button {
-    padding: 10px 18px;
+    padding: 12px 25px;
     font-size: 16px;
     border: none;
-    border-radius: 6px;
-    background: #2d89ef;
+    border-radius: 8px;
+    background: #4361ee;
     color: white;
     cursor: pointer;
+    transition: background 0.3s;
 }
 
 button:hover {
-  background: #1b5fbd;
+    background: #3a0ca3;
 }

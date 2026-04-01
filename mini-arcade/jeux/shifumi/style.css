@@ -1,9 +1,59 @@
-.not-active {
-    pointer-events: none;
+body {
+    background: #0d0221; /* Bleu très sombre */
+    color: #00f2fe;
+    font-family: 'Courier New', Courier, monospace;
 }
 
-#pierre,
-#feuille,
-#ciseau{
-    color: #138496;
+.neon-text {
+    text-shadow: 0 0 10px #00f2fe, 0 0 20px #00f2fe;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.sub-title { color: #ff00c1; text-shadow: 0 0 5px #ff00c1; }
+
+.score-digit {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 0 10px #fff;
+}
+
+.game-icon {
+    color: #00f2fe;
+    transition: transform 0.2s, color 0.2s;
+    text-decoration: none !important;
+}
+
+.game-icon:hover {
+    color: #ff00c1;
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 15px #ff00c1);
+}
+
+.btn-arcade {
+    background: transparent;
+    border: 2px solid #ff00c1;
+    color: #ff00c1;
+    padding: 5px 15px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #ff00c1;
+}
+
+.btn-arcade:hover {
+    background: #ff00c1;
+    color: white;
+}
+
+.result-box, .winner-box {
+    margin-top: 10px;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    display: none; /* Caché par défaut */
+}
+
+.alert-custom {
+    background: rgba(0, 242, 254, 0.1);
+    border: 1px solid #00f2fe;
+    display: block;
 }

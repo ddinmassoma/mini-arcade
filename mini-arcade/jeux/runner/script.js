@@ -2,126 +2,167 @@ const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 
 let player = {
-    x: 50,
-    y: 200,
-    width: 30,
-    height: 30,
+    x: 70,
+    y: 180,
+    width: 35,
+    height: 35,
     velocityY: 0,
-    jumping: false
+    jumping: false,
+    color: '#00f2fe'
 };
 
-let gravity = 0.6;
+let gravity = 0.7;
 let obstacles = [];
-let speed = 6;
+let particles = [];
+let speed = 7;
 let score = 0;
+let highScore = localStorage.getItem('sprintHighScore') || 0;
 let gameOver = false;
 
+// Mise à jour du record à l'écran
+document.getElementById('highScoreDisplay').textContent = `Record : ${highScore}`;
+
 function spawnObstacle() {
-    const height = 20 + Math.random() * 30;
+    if (gameOver) return;
+    const height = 30 + Math.random() * 40;
     obstacles.push({
-    x: canvas.width,
-    y: 230 - height,
-    width: 15 + Math.random() * 15,
-    height: height
+        x: canvas.width,
+        y: 230 - height,
+        width: 20,
+        height: height,
+        color: '#ff00c1'
     });
 }
 
-function updatePlayer() {
+function createParticle() {
+    if (!player.jumping && !gameOver) {
+        particles.push({
+            x: player.x,
+            y: player.y + player.height - 5,
+            size: Math.random() * 5,
+            speedX: -Math.random() * 3,
+            life: 1
+        });
+    }
+}
+
+function updateGame() {
+    // Joueur
     player.velocityY += gravity;
     player.y += player.velocityY;
 
-    if (player.y >= 200) {
-    player.y = 200;
-    player.velocityY = 0;
-    player.jumping = false;
+    if (player.y >= 195) {
+        player.y = 195;
+        player.velocityY = 0;
+        player.jumping = false;
     }
-}
 
-function updateObstacles() {
+    // Obstacles
     obstacles.forEach(o => o.x -= speed);
     obstacles = obstacles.filter(o => o.x + o.width > 0);
-}
 
-function detectCollision() {
+    // Particules (poussière au sol)
+    createParticle();
+    particles.forEach((p, i) => {
+        p.x += p.speedX;
+        p.life -= 0.02;
+        if (p.life <= 0) particles.splice(i, 1);
+    });
+
+    // Collision
     for (let o of obstacles) {
-    if (
-        player.x < o.x + o.width &&
-        player.x + player.width > o.x &&
-        player.y < o.y + o.height &&
-        player.y + player.height > o.y
-    ) {
-        gameOver = true;
+        if (player.x < o.x + o.width &&
+            player.x + player.width > o.x &&
+            player.y < o.y + o.height &&
+            player.y + player.height > o.y) {
+            handleGameOver();
+        }
     }
+
+    if (!gameOver) {
+        score++;
+        speed += 0.0015;
+        if (Math.random() < 0.015) spawnObstacle();
     }
 }
 
-function drawGround() {
+function handleGameOver() {
+    gameOver = true;
+    if (score > highScore) {
+        highScore = score;
+        localStorage.setItem('sprintHighScore', highScore);
+        document.getElementById('highScoreDisplay').textContent = `Record : ${highScore}`;
+    }
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Sol néon
     ctx.beginPath();
     ctx.moveTo(0, 230);
     ctx.lineTo(canvas.width, 230);
-    ctx.strokeStyle = '#333';
+    ctx.strokeStyle = '#4361ee';
+    ctx.lineWidth = 3;
     ctx.stroke();
-}
 
-function drawPlayer() {
-    ctx.fillStyle = '#222';
+    // Particules
+    particles.forEach(p => {
+        ctx.fillStyle = `rgba(76, 201, 240, ${p.life})`;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+    });
+
+    // Joueur (avec lueur)
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = player.color;
+    ctx.fillStyle = player.color;
     ctx.fillRect(player.x, player.y, player.width, player.height);
-}
 
-function drawObstacles() {
-    ctx.fillStyle = '#2d89ef';
-    obstacles.forEach(o => ctx.fillRect(o.x, o.y, o.width, o.height));
-}
+    // Obstacles (avec lueur)
+    obstacles.forEach(o => {
+        ctx.shadowColor = o.color;
+        ctx.fillStyle = o.color;
+        ctx.fillRect(o.x, o.y, o.width, o.height);
+    });
 
-function drawScore() {
-    ctx.fillStyle = '#333';
-    ctx.font = '16px Arial';
-    ctx.fillText('Score : ' + score, 10, 20);
-}
+    ctx.shadowBlur = 0; // Reset lueur pour le texte
 
-function drawGameOver() {
-    ctx.fillStyle = '#000';
-    ctx.font = '28px Arial';
-    ctx.fillText('GAME OVER', canvas.width / 2 - 90, 120);
-    ctx.font = '16px Arial';
-    ctx.fillText('Appuie sur R pour recommencer', canvas.width / 2 - 110, 150);
+    // Score
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 20px Orbitron';
+    ctx.fillText('SCORE: ' + score, 20, 35);
+
+    if (gameOver) {
+        ctx.fillStyle = 'rgba(0,0,0,0.7)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#ff00c1';
+        ctx.font = 'bold 40px Orbitron';
+        ctx.fillText('GAME OVER', canvas.width / 2 - 140, 110);
+        ctx.fillStyle = '#fff';
+        ctx.font = '18px Orbitron';
+        ctx.fillText('Appuie sur R pour retenter', canvas.width / 2 - 130, 150);
+    }
 }
 
 function gameLoop() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    if (!gameOver) {
-    updatePlayer();
-    updateObstacles();
-    detectCollision();
-
-    if (Math.random() < 0.02) spawnObstacle();
-
-    score++;
-    speed += 0.002; // accélération progressive
-    }
-
-    drawGround();
-    drawPlayer();
-    drawObstacles();
-    drawScore();
-
-    if (gameOver) drawGameOver();
-
+    if (!gameOver) updateGame();
+    draw();
     requestAnimationFrame(gameLoop);
 }
 
-document.addEventListener('keydown', e => {
-    if ((e.code === 'Space' || e.code === 'ArrowUp') && !player.jumping) {
-    player.velocityY = -12;
-    player.jumping = true;
+// Contrôles
+window.addEventListener('keydown', e => {
+    if ((e.code === 'Space' || e.code === 'ArrowUp') && !player.jumping && !gameOver) {
+        player.velocityY = -14;
+        player.jumping = true;
     }
-
     if (e.code === 'KeyR' && gameOver) {
-    obstacles = [];
-    score = 0;
-    speed = 6;
-    gameOver = false;
+        obstacles = [];
+        particles = [];
+        score = 0;
+        speed = 7;
+        gameOver = false;
+        player.y = 180;
     }
 });
 

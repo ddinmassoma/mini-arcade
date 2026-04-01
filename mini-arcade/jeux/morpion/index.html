@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Morpion</title>
+  <title>Morpion - Arcade Edition</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="game-container">
     <h1>Morpion</h1>
+    <div id="score">Joueur X: <span id="scoreX">0</span> | Joueur O: <span id="scoreO">0</span></div>
     <div id="status">Tour du joueur X</div>
     <div class="board" id="board"></div>
     <button onclick="resetGame()">Recommencer</button>

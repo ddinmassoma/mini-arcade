@@ -1,15 +1,54 @@
-h1{
-    text-align: center;
-    background-color: aqua;
-}
-
-#menu_principale{
+/* Centering and typography */
+body {
+    background-image: url("https://img.freepik.com/photos-premium/salle-rangee-jeux-arcade-enseigne-au-neon-qui-dit-arcade_888946-169.jpg?w=996");
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    text-align: center;
-    background-color: white;
+    align-items: center;
 }
 
-body{
-    background-image:url("https://img.freepik.com/photos-premium/salle-rangee-jeux-arcade-enseigne-au-neon-qui-dit-arcade_888946-169.jpg?w=996") ;
+h1 {
+    text-align: center;
+    background-color: rgba(0, 255, 255, 0.8); /* Added transparency for a neon look */
+    padding: 20px;
+    width: 100%;
+    margin-top: 0;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    box-shadow: 0 0 15px aqua;
+}
+
+/* The menu container */
+#menu_principale {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark semi-transparent background */
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid aqua;
+    margin-top: 50px;
+}
+
+/* Styling the links as buttons */
+#menu_principale a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.5rem;
+    margin: 10px 0;
+    padding: 10px 30px;
+    border: 1px solid white;
+    width: 200px;
+    transition: all 0.3s ease; /* Smooth transition for hover */
+}
+
+/* Hover effect for that arcade interaction */
+#menu_principale a:hover {
+    background-color: white;
+    color: black;
+    transform: scale(1.1); /* Slight zoom effect */
+    box-shadow: 0 0 20px white;
 }

@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sprint</title>
+  <title>Arcade - Cyber Sprint</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="game-wrapper">
-    <h1>Jeu Sprint</h1>
-    <canvas id="game" width="800" height="250"></canvas>
-    <p>Espace / Flèche ↑ pour sauter — Survivre le plus longtemps possible</p>
+    <h1 class="neon-title">CYBER SPRINT</h1>
+    <div class="canvas-container">
+        <canvas id="game" width="800" height="250"></canvas>
+    </div>
+    <div class="controls">
+        <p>ESPACE / ↑ : SAUTER — <span class="highlight">R</span> : RESTER</p>
+        <p id="highScoreDisplay">Record : 0</p>
+    </div>
   </div>
   <script src="script.js"></script>
 </body>
