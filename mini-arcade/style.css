@@ -1,0 +1,15 @@
+h1{
+    text-align: center;
+    background-color: aqua;
+}
+
+#menu_principale{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    background-color: white;
+}
+
+body{
+    background-image:url("https://img.freepik.com/photos-premium/salle-rangee-jeux-arcade-enseigne-au-neon-qui-dit-arcade_888946-169.jpg?w=996") ;
+}
